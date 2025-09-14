@@ -1,0 +1,123 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Your Assignments:
+{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #181a1b;
+        color: #e0e0e0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    h1 {
+        color: #fff;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+    button {
+        background: #282c34;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        margin-left: 15px;
+        transition: background 0.2s;
+    }
+    button a {
+        color: #61dafb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    button:hover {
+        background: #20232a;
+    }
+    table {
+        width: 90%;
+        margin: 30px auto 0 auto;
+        border-collapse: collapse;
+        background: #23272f;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+    th, td {
+        padding: 16px 14px;
+        text-align: left;
+    }
+    th {
+        background: #282c34;
+        color: #61dafb;
+        font-weight: 600;
+        border-bottom: 2px solid #333;
+    }
+    tr {
+        border-bottom: 1px solid #333;
+    }
+    tr:last-child {
+        border-bottom: none;
+    }
+    td {
+        color: #e0e0e0;
+    }
+    select {
+        background: #181a1b;
+        color: #e0e0e0;
+        border: 1px solid #444;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 1em;
+        transition: border 0.2s;
+    }
+    select:focus {
+        border: 1.5px solid #61dafb;
+        outline: none;
+    }
+    @media (max-width: 700px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+        th, td {
+            padding: 10px 8px;
+        }
+        table {
+            width: 100%;
+        }
+    }
+</style>
+
+<h1>
+    Hi, your assignments
+    <button><a href="{{ url_for('assignments') }}">Assignment</a></button>
+</h1>
+
+{% if assignments %}
+    {% for assignment in assignments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Assignment</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ assignment.id }}</td>
+                    <td>{{ assignment.assignment }}</td>
+                    <td>{{ assignment.description }}</td>
+                    <td>
+                        <select name="status_{{ assignment.id }}" id="status_{{ assignment.id }}" onchange="location.href='{{ url_for('update_status') }}?status=' + this.value + '&id={{ assignment.id }}'">
+                            <option value="not_started" {% if assignment.status == 'not_started' %}selected{% endif %}>Not Started</option>
+                            <option value="in_progress" {% if assignment.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                            <option value="completed" {% if assignment.status == 'completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

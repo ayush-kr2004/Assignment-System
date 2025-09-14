@@ -1,0 +1,141 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #121416;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #f0f2f5;
+  }
+
+  .card-wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 24px;
+  }
+
+  .profile-card {
+    background-color: #1e1f23;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .profile-card h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #ffffff;
+  }
+
+  .profile-card .username {
+    font-size: 1rem;
+    color: #7f8c99;
+    margin-bottom: 24px;
+  }
+
+  .profile-card hr {
+    border-color: rgba(255, 255, 255, 0.08);
+    margin: 32px 0 24px;
+  }
+
+  .form-label {
+    color: #bfc7d5;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    background-color: #2a2b2f;
+    border: 1px solid #3c3f44;
+    color: #e0e0e0;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .form-control:focus {
+    background-color: #2a2b2f;
+    border-color: #4f8cff;
+    box-shadow: none;
+    color: #fff;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(to right, #4f8cff, #235390);
+    border: none;
+    padding: 10px 24px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(to right, #235390, #4f8cff);
+  }
+
+  .btn-logout {
+    background: transparent;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    padding: 8px 20px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+  }
+
+  .btn-logout:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+  }
+
+</style>
+
+<div class="card-wrapper">
+  <div class="profile-card">
+
+    <h1>Welcome, {{ student.name }}</h1>
+    <p class="username">Enrollment No: {{ student.enroll_no }}</p>
+
+    <!-- Edit Profile -->
+    <form action="/edit_profile" method="post">
+      <h5 class="mb-3 text-uppercase text-info">Edit Profile</h5>
+      <div class="mb-3">
+        <label for="enroll_no" class="form-label">Enrollment No</label>
+        <input type="text" id="enroll_no" name="enroll_no" class="form-control" value="{{ student.enroll_no }}">
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ student.name }}">
+      </div>
+      <button type="submit" class="btn-gradient">Save Changes</button>
+    </form>
+
+    <hr>
+
+    <!-- Change Password -->
+    <form action="/Change_Password" method="post">
+      <h5 class="mb-3 text-uppercase text-warning">Change Password</h5>
+      <div class="mb-3">
+        <label for="old_password" class="form-label">Old Password</label>
+        <input type="password" id="old_password" name="old_password" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label for="new_password" class="form-label">New Password</label>
+        <input type="password" id="new_password" name="new_password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn-gradient">Change Password</button>
+    </form>
+
+    <!-- Logout -->
+    <div class="text-center">
+      <a href="{{ url_for('logout') }}">
+        <button type="button" class="btn-logout">Logout</button>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: #181a1b;
+        color: #e0e0e0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .login-container {
+        background: #23272b;
+        padding: 2rem 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+        max-width: 350px;
+        margin: 60px auto;
+    }
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #f5ba09;
+        letter-spacing: 1px;
+    }
+    label {
+        display: block;
+        margin-bottom: 1.2rem;
+        font-size: 1rem;
+        color: #e0e0e0;
+    }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 0.7rem;
+        margin-top: 0.3rem;
+        border: none;
+        border-radius: 6px;
+        background: #2c3136;
+        color: #e0e0e0;
+        font-size: 1rem;
+        outline: none;
+        transition: background 0.2s;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+        background: #353b41;
+    }
+    input[type="submit"] {
+        width: 100%;
+        padding: 0.8rem;
+        background: #f5ba09;
+        color: #181a1b;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: background 0.2s;
+    }
+    input[type="submit"]:hover {
+        background: #e0a800;
+    }
+    .register-link {
+        display: block;
+        text-align: center;
+        margin-top: 1.2rem;
+        color: #f5ba09;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.2s;
+    }
+    .register-link:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+</style>
+<div class="login-container">
+    <h2>Login</h2>
+    <form method="POST" action="{{url_for('login_post')}}">
+        <label for="enroll_no">Enrollment No:
+            <input type="text" name="enroll_no" id="enroll_no" required />
+        </label>
+        <label for="password">Password:
+            <input type="password" name="password" id="password" required />
+        </label>
+        <input type="submit" value="Login">
+    </form>
+    <a class="register-link" href="{{url_for('register')}}">Register</a>
+</div>
+{% endblock %}
